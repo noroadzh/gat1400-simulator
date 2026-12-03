@@ -37,6 +37,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
+    # windows-latest 默认用 PowerShell，会把 -coverpkg=./internal/...,./cmd/... 的逗号
+    # 和 -coverprofile=coverage.out 的点拆成多个参数，go test 报 "matched no packages"。
+    # 统一用 bash，三个系统参数解析一致。
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4.2.2
       - uses: actions/setup-go@v5.2.0
