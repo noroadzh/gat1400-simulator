@@ -73,16 +73,6 @@ func (r *resourceRepo) delete(kind resource.Kind, id string) bool {
 	return true
 }
 
-func (r *resourceRepo) deleteMany(kind resource.Kind, ids []string) int {
-	n := 0
-	for _, id := range ids {
-		if r.delete(kind, id) {
-			n++
-		}
-	}
-	return n
-}
-
 func (r *resourceRepo) getInfo(kind resource.Kind, id string) (map[string]any, bool) {
 	r.mu.RLock()
 	defer r.mu.RUnlock()

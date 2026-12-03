@@ -35,6 +35,15 @@ async function load() {
   }
 }
 
+// 模板属性值不能内嵌带双引号的 JSON（HTML 属性无反斜杠转义），示例体放到脚本里
+function openCreate(kind: 'subscribe' | 'disposition') {
+  createKind.value = kind
+  createBody.value = kind === 'subscribe'
+    ? '{\n  "SubscribeID": "S-demo",\n  "Title": "demo"\n}'
+    : '{\n  "DispositionID": "D-demo",\n  "Title": "alarm"\n}'
+  createOpen.value = true
+}
+
 async function submitCreate() {
   try {
     const body = JSON.parse(createBody.value)
@@ -80,8 +89,8 @@ onUnmounted(() => {
 <template>
   <div class="subs-view">
     <div class="toolbar glass-card">
-      <el-button type="primary" size="small" @click="createKind = 'subscribe'; createBody = '{\n  \"SubscribeID\": \"S-demo\",\n  \"Title\": \"demo\"\n}'; createOpen = true">New Subscribe</el-button>
-      <el-button size="small" @click="createKind = 'disposition'; createBody = '{\n  \"DispositionID\": \"D-demo\",\n  \"Title\": \"alarm\"\n}'; createOpen = true">New Disposition</el-button>
+      <el-button type="primary" size="small" @click="openCreate('subscribe')">New Subscribe</el-button>
+      <el-button size="small" @click="openCreate('disposition')">New Disposition</el-button>
       <el-button size="small" :loading="loading" @click="load">Refresh</el-button>
       <p v-if="error" class="err">{{ error }}</p>
     </div>
